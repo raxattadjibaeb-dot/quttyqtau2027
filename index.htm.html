@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анашым, Жаңа жылыңызбен! ❤️🎄</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6f0 0%, #e6f0ff 25%, #f0e6ff 50%, #e6fff5 75%, #fff5e6 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 18s ease infinite;
+      overflow-x: hidden;
+      color: #5a4a5a;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #ffffff;
+      font-size: 1.5em;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(180,200,255,0.8);
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+      100% { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 1.6em;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      opacity: 0;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+      15%  { opacity: 0.9; }
+      100% { transform: translateY(-110vh) scale(1.1) rotate(20deg); opacity: 0; }
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: 50px 45px;
+      box-shadow: 0 20px 60px rgba(180, 160, 200, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+      animation: cardIn 1.2s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes cardIn {
+      0%   { opacity: 0; transform: translateY(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #ffb3c6, #b3d9ff, #d4b3ff, #b3ffd9, #ffe0b3, #ffb3c6);
+      background-size: 300% 100%;
+      animation: rainbow 6s linear infinite;
+    }
+
+    @keyframes rainbow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .top-deco {
+      text-align: center;
+      font-size: 2.6em;
+      margin-bottom: 10px;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2.1em;
+      font-weight: bold;
+      background: linear-gradient(90deg, #e8789e, #8a7be0, #e8789e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .message p {
+      font-size: 1.18em;
+      line-height: 1.85;
+      color: #5a4a5a;
+      margin-bottom: 20px;
+      text-align: justify;
+    }
+
+    .message p:last-child {
+      text-align: center;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #e8789e;
+      margin-top: 25px;
+    }
+
+    .signature {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 1.1em;
+      color: #8a7be0;
+      font-style: italic;
+    }
+
+    .surprise-btn {
+      margin-top: 35px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 16px 42px;
+      font-size: 1.15em;
+      font-family: inherit;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #ffb3c6, #b3d9ff, #d4b3ff);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(200, 150, 200, 0.4);
+    }
+
+    .tree-surprise {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 240, 250, 0.7);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .tree-surprise.show { display: flex; }
+    .tree-emoji { font-size: 14em; }
+
+    .music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.6em;
+      cursor: pointer;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(200, 150, 200, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 35px 22px; border-radius: 24px; }
+      .title { font-size: 1.55em; }
+      .message p { font-size: 1.05em; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="card">
+    <div class="top-deco">🎄✨❤️</div>
+    <h1 class="title">Анашым,<br>Жаңа жылыңызбен!</h1>
+
+    <div class="message">
+      <p>Ең алдымен, сізге зор денсаулық, ұзақ ғұмыр, шексіз бақыт пен жан тыныштығын тілеймін. Әрқашан аман болып, жүзіңізден күлкі кетпесін. Біз үшін жасаған бар еңбегіңізге, төккен мейіріміңізге, шексіз махаббатыңыз бен қамқорлығыңызға мың алғыс!</p>
+
+      <p>Алла сізге екі дүниенің бақытын нәсіп етсін. Ешқашан ауырмаңыз, еш нәрсеге уайымдамай, тек жақсылықтарды көріп жүріңіз. Барлық армандарыңыз орындалып, балаларыңыздың қызығын көріп, немерелеріңіздің ортасында бақытты ғұмыр кешіңіз.</p>
+
+      <p>Мен үшін сізден қымбат жан жоқ. Әрдайым жанымызда аман-есен жүре беріңіз. Сізді шексіз жақсы көремін, анашым! ❤️</p>
+    </div>
+
+    <div class="signature">— Сізді шексіз жақсы көретін балаңыз 💝</div>
+
+    <button class="surprise-btn" onclick="document.getElementById('treeSurprise').classList.add('show')">🎁 Сюрпризді ашу</button>
+  </div>
+</div>
+
+<div class="tree-surprise" id="treeSurprise" onclick="this.classList.remove('show')">
+  <div class="tree-emoji">🎄</div>
+</div>
+
+<button class="music-btn" id="musicBtn" aria-label="Музыканы қосу немесе өшіру">🔇</button>
+
+<script>
+  const snowSymbols = ['❄', '❅', '❆', '✻', '✼'];
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (Math.random() * 1.2 + 0.6) + 'em';
+    s.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 15000);
+  }, 300);
+
+  const heartSymbols = ['❤️', '💖', '💗', '💕', '💝'];
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (Math.random() * 1.2 + 1) + 'em';
+    h.style.animationDuration = (Math.random() * 8 + 7) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 15000);
+  }, 900);
+  // ===== МУЗЫКА =====
+  // Репозиторийге music.mp3 файлын салсаңыз, сол ән ойнайды.
+  // Файл болмаса, қоңыраулы Jingle Bells әуені ойнайды.
+  const song = new Audio('music.mp3');
+  song.loop = true;
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false, useBells = false, ctx, timer;
+
+  const C = 523.25, D = 587.33, E = 659.25, F = 698.46, G = 783.99;
+  const start = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],
+                 [F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5]];
+  const melody = [...start, [E,1],[D,1],[D,1],[E,1],[D,2],[G,2],
+                  ...start, [G,1],[G,1],[F,1],[D,1],[C,4]];
+
+  function playBells() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const beat = 0.3;
+    const loop = () => {
+      let t = ctx.currentTime + 0.05;
+      for (const [freq, len] of melody) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.18, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + len * beat);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + len * beat);
+        t += len * beat;
+      }
+      timer = setTimeout(loop, (t - ctx.currentTime + 1) * 1000);
+    };
+    loop();
+  }
+
+  function stopBells() {
+    clearTimeout(timer);
+    if (ctx) { ctx.close(); ctx = null; }
+  }
+
+  function startMusic() {
+    if (playing) return;
+    playing = true;
+    musicBtn.textContent = '🔊';
+    if (useBells) { playBells(); return; }
+    song.play().catch(err => {
+      if (!playing || err.name === 'AbortError') return;
+      useBells = true;
+      if (!ctx) playBells();
+    });
+  }
+
+  function stopMusic() {
+    playing = false;
+    musicBtn.textContent = '🔇';
+    song.pause();
+    stopBells();
+  }
+
+  musicBtn.addEventListener('click', () => playing ? stopMusic() : startMusic());
+  document.querySelector('.surprise-btn').addEventListener('click', startMusic);
+</script>
+
+</body>
+</html>
